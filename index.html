@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --info: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--success) 100%);
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 2px;
+        }
+        
+        .withdrawal-method {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .withdrawal-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .method-icon {
+            width: 50px;
+            height: 50px;
+            margin-right: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .credit-card .method-icon {
+            background: linear-gradient(135deg, #4361ee 0%, #3f37c9 100%);
+        }
+        
+        .tron .method-icon {
+            background: linear-gradient(135deg, #f72585 0%, #7209b7 100%);
+        }
+        
+        .mpesa .method-icon {
+            background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);
+        }
+        
+        .method-title {
+            font-weight: 600;
+            font-size: 20px;
+            color: var(--dark);
+        }
+        
+        .method-subtitle {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 3px;
+        }
+        
+        .method-details {
+            margin-left: 70px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+            background-color: #fff;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(67, 97, 238, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(67, 97, 238, 0.3);
+        }
+        
+        .fee-info {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .badge-fast {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+        }
+        
+        .badge-popular {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        .badge-lowfee {
+            background-color: rgba(23, 162, 184, 0.1);
+            color: #17a2b8;
+        }
+        
+        .method-benefits {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #6c757d;
+        }
+        
+        .benefit-item i {
+            margin-right: 5px;
+            color: var(--accent);
+            font-size: 16px;
+        }
+        
+        .success-notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #4BB543 0%, #3a9e3a 100%);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            transform: translateX(150%);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .success-notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .success-icon {
+            font-size: 28px;
+            animation: bounce 0.8s infinite alternate;
+        }
+        
+        .success-content h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .success-content p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Withdraw Funds</h1>
+        
+        <div class="withdrawal-method credit-card">
+            <div class="method-header">
+                <div class="method-icon"><i class="far fa-credit-card"></i></div>
+                <div>
+                    <div class="method-title">Credit Card <span class="badge badge-popular">POPULAR</span></div>
+                    <div class="method-subtitle">Visa, Mastercard, Amex</div>
+                </div>
+            </div>
+            <div class="method-details">
+                <form id="card-form">
+                    <div class="form-group">
+                        <label for="card-number"><i class="fas fa-credit-card"></i> Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-amount"><i class="fas fa-money-bill-wave"></i> Amount (USD)</label>
+                        <input type="number" id="card-amount" min="10" max="5000" required>
+                        <div class="fee-info">Withdrawal fee: 2% • Processing time: Instant</div>
+                    </div>
+                    <div class="method-benefits">
+                        <div class="benefit-item"><i class="fas fa-shield-alt"></i> Secure transactions</div>
+                        <div class="benefit-item"><i class="fas fa-globe"></i> Worldwide</div>
+                        <div class="benefit-item"><i class="fas fa-history"></i> 24/7 processing</div>
+                    </div>
+                    <button type="submit"><i class="fas fa-paper-plane"></i> Withdraw to Card</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="withdrawal-method tron">
+            <div class="method-header">
+                <div class="method-icon"><i class="fab fa-ethereum"></i></div>
+                <div>
+                    <div class="method-title">TRON (TRC20) <span class="badge badge-lowfee">LOW FEES</span></div>
+                    <div class="method-subtitle">USDT, TRX, and other TRC20 tokens</div>
+                </div>
+            </div>
+            <div class="method-details">
+                <form id="tron-form">
+                    <div class="form-group">
+                        <label for="tron-address"><i class="fas fa-wallet"></i> TRON Wallet Address</label>
+                        <input type="text" id="tron-address" placeholder="TXXXXXXXXXXXXXXXXXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tron-amount"><i class="fas fa-coins"></i> Amount (USDT)</label>
+                        <input type="number" id="tron-amount" min="10" step="0.01" required>
+                        <div class="fee-info">Withdrawal fee: 2% • Processing time: Instant</div>
+                    </div>
+                    <div class="method-benefits">
+                        <div class="benefit-item"><i class="fas fa-bolt"></i> Fast transactions</div>
+                        <div class="benefit-item"><i class="fas fa-lock"></i> Decentralized</div>
+                        <div class="benefit-item"><i class="fas fa-percentage"></i> Low fees</div>
+                    </div>
+                    <button type="submit" style="background: linear-gradient(135deg, #f72585 0%, #7209b7 100%);"><i class="fas fa-robot"></i> Withdraw via TRON</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="withdrawal-method mpesa">
+            <div class="method-header">
+                <div class="method-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div>
+                    <div class="method-title">M-Pesa (Kenya) <span class="badge badge-fast">FAST</span></div>
+                    <div class="method-subtitle">Mobile money transfer</div>
+                </div>
+            </div>
+            <div class="method-details">
+                <form id="mpesa-form">
+                    <div class="form-group">
+                        <label for="mpesa-phone"><i class="fas fa-phone-alt"></i> Phone Number</label>
+                        <input type="text" id="mpesa-phone" value="+254712345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mpesa-amount"><i class="fas fa-money-bill-alt"></i> Amount (KES)</label>
+                        <input type="number" id="mpesa-amount" min="100" max="150000" required>
+                        <div class="fee-info">Withdrawal fee: 2% • Processing time: Instant</div>
+                    </div>
+                    <div class="method-benefits">
+                        <div class="benefit-item"><i class="fas fa-clock"></i> Instant transfer</div>
+                        <div class="benefit-item"><i class="fas fa-user-check"></i> No bank needed</div>
+                        <div class="benefit-item"><i class="fas fa-map-marker-alt"></i> Kenya only</div>
+                    </div>
+                    <button type="submit" style="background: linear-gradient(135deg, #4cc9f0 0%, #4895ef 100%);"><i class="fas fa-mobile"></i> Withdraw via M-Pesa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-notification" id="successNotification">
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="success-content">
+            <h3>Withdrawal Successful!</h3>
+            <p>Your funds are on the way to your account</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission handlers
+            document.getElementById('mpesa-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showSuccessAlert();
+            });
+            
+            document.getElementById('card-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showSuccessAlert();
+            });
+            
+            document.getElementById('tron-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                showSuccessAlert();
+            });
+            
+            function showSuccessAlert() {
+                const notification = document.getElementById('successNotification');
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        window.location.href = '/'; // Redirect to home screen
+                    }, 500);
+                }, 4000);
+            }
+        });
+    </script>
+</body>
+</html>
